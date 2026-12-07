@@ -1,0 +1,5 @@
+# Notes
+- **What broke:** `normalize_city` matched `CITY_ALIASES` case-sensitively (`"Bangalore"` missed `"Bengaluru"`), `min_years` took `nums[-1]` (dropping `"0-2 yrs"` and `"1-3 years"`), and `dedupe` keyed case-sensitively on raw `(company, title, city)`.
+- **What changed:** Fixed case/whitespace normalization in `normalize_city` and `dedupe` (normalizing city aliases before deduping), switched `min_years` to `min()`, added default path fallback in `load()`, and kept `tests/test_feed.py` untouched.
+- **Backend extension:** Added `search(jobs, city=None, role_contains=None, fresher_only=True)` sorted newest-first by `posted_on`, exposed `GET /jobs` + `GET /health` via FastAPI (`app.py`), and added `pyproject.toml`, `requirements.txt`, and `tests/test_search.py`.
+- **Threw away / limits:** Skipped the Frontend track (chose Backend) and did not deploy live yet (no Vercel/Render credentials configured locally; verified locally with `uvicorn` and `pytest -q`). Kept `dedupe` before `is_fresher` in `fresher_feed`, so an earlier senior post can shadow a later fresher post for the same company/title/city (e.g., `J069` vs `J272`).
